@@ -46,6 +46,21 @@
         }
       ],
       "issue": 9
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Played several races from HOME without problems.",
+      "fix": null,
+      "images": [],
+      "issue": 27
     }
   ]
 }
