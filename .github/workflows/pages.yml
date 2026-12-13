@@ -21,7 +21,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - run: |
+          git clone -q --depth=1 --no-tags "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git checkout -q "$GITHUB_SHA"
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: node -e "JSON.parse(require('fs').readFileSync('data/games.json','utf8'))"
       - run: mkdir _site && cp -r index.html .nojekyll assets data img licenses _site/
       - uses: actions/configure-pages@v5
