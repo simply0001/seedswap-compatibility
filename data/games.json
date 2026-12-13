@@ -3,9 +3,11 @@
     {
       "id": "donkey-kong-bananza",
       "name": "Donkey Kong Bananza",
+      "developer": "Nintendo EPD",
       "publisher": "Nintendo",
-      "titleId": null,
+      "titleId": "040074a01bf12000",
       "platform": "Switch 2",
+      "icon": "img/icons/donkey-kong-bananza.jpg",
       "reports": [
         {
           "date": "2026-11-28",
@@ -40,9 +42,11 @@
     {
       "id": "pikmin-3-deluxe",
       "name": "Pikmin 3 Deluxe",
+      "developer": "Nintendo EPD",
       "publisher": "Nintendo",
       "titleId": "0100f4c009322000",
       "platform": "Switch 1",
+      "icon": "img/icons/pikmin-3-deluxe.jpg",
       "reports": [
         {
           "date": "2026-12-02",
@@ -77,9 +81,11 @@
     {
       "id": "super-mario-odyssey",
       "name": "Super Mario Odyssey",
+      "developer": "Nintendo EPD",
       "publisher": "Nintendo",
       "titleId": "0100000000010000",
       "platform": "Switch 1",
+      "icon": "img/icons/super-mario-odyssey.jpg",
       "reports": [
         {
           "date": "2026-12-01",
@@ -114,9 +120,11 @@
     {
       "id": "super-smash-bros-ultimate",
       "name": "Super Smash Bros. Ultimate",
+      "developer": "Bandai Namco Studios, Sora Ltd.",
       "publisher": "Nintendo",
       "titleId": "01006a800016e000",
       "platform": "Switch 1",
+      "icon": "img/icons/super-smash-bros-ultimate.jpg",
       "reports": [
         {
           "date": "2026-12-03",

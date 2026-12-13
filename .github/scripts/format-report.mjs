@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const env = process.env;
@@ -11,6 +11,8 @@ const MODEL = env.OPENAI_MODEL || "gpt-6-luna";
 const TIER = env.OPENAI_SERVICE_TIER || "flex";
 const FALLBACK = env.OPENAI_FALLBACK_TIER === undefined ? "auto" : env.OPENAI_FALLBACK_TIER;
 const BASE = env.BASE_BRANCH || "main";
+const TITLEDB = env.TITLEDB;
+const ICON_HOST = /^https:\/\/img-eshop\.cdn\.nintendo\.net\/\S+$/;
 const DATA = "data/games.json";
 const MAX_IMAGES = 6;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -162,18 +164,77 @@ async function download(url) {
   return { type, data: clean(buf, type) };
 }
 
+const plainName = (s) => String(s || "").replace(/[™®©\uFFFD]/g, "").replace(/\s+/g, " ").trim();
+const nameKey = (s) => plainName(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+
+function loadTitles() {
+  if (!TITLEDB || !existsSync(TITLEDB)) return [];
+  try {
+    const raw = JSON.parse(readFileSync(TITLEDB, "utf8"));
+    const byId = new Map();
+    for (const v of Object.values(raw)) {
+      const id = String((v && v.id) || "").toLowerCase();
+      if (!/^0[14]00[0-9a-f]{9}000$/.test(id) || v.isDemo || !v.name) continue;
+      const t = { id, name: plainName(v.name), key: nameKey(v.name), publisher: plainName(v.publisher) || null, developer: plainName(v.developer) || null, icon: v.iconUrl || null };
+      const had = byId.get(id);
+      if (!had || (!had.icon && t.icon)) byId.set(id, t);
+    }
+    return [...byId.values()];
+  } catch (e) {
+    console.log(`Couldn't read the title list: ${e.message}`);
+    return [];
+  }
+}
+
+function candidates(titles, text) {
+  const q = new Set(nameKey(text).split(" ").filter((w) => w.length > 1 || /\d/.test(w)));
+  if (!q.size) return [];
+  const scored = [];
+  for (const t of titles) {
+    const words = new Set(t.key.split(" "));
+    let hit = 0;
+    for (const w of q) if (words.has(w)) hit++;
+    if (!hit) continue;
+    scored.push({ t, score: hit / (q.size + words.size - hit) });
+  }
+  return scored.sort((a, b) => b.score - a.score).slice(0, 8).filter((x) => x.score >= 0.25).map((x) => x.t);
+}
+
+async function saveIcon(url, gameId) {
+  if (!url || !ICON_HOST.test(url)) return null;
+  try {
+    const im = await download(url);
+    const path = `img/icons/${gameId}.jpg`;
+    mkdirSync(dirname(path), { recursive: true });
+    const tmp = `${env.RUNNER_TEMP || "."}/icon-src.${im.type}`;
+    writeFileSync(tmp, im.data);
+    try {
+      execFileSync("convert", [tmp, "-resize", "256x256", "-strip", "-quality", "85", path], { stdio: "ignore" });
+    } catch {
+      if (im.type !== "jpg") return null;
+      writeFileSync(path, im.data);
+    }
+    rmSync(tmp, { force: true });
+    return path;
+  } catch (e) {
+    console.log(`Couldn't get the icon: ${e.message}`);
+    return null;
+  }
+}
+
 const nullable = (schema) => ({ anyOf: [schema, { type: "null" }] });
 const text = { type: "string" };
 
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["usable", "missing", "existing_id", "name", "publisher", "title_id", "platform", "reports"],
+  required: ["usable", "missing", "existing_id", "name", "developer", "publisher", "title_id", "platform", "reports"],
   properties: {
     usable: { type: "boolean" },
     missing: nullable(text),
     existing_id: nullable(text),
     name: text,
+    developer: nullable(text),
     publisher: nullable(text),
     title_id: nullable(text),
     platform: { type: "string", enum: ["Switch 1", "Switch 2"] },
@@ -224,7 +285,9 @@ Status:
 Rules:
 - Use only facts from the report and screenshots. Use null for anything not given. Never guess versions.
 - name: the game's usual English name. existing_id: the id from the list below when it is the same game, otherwise null.
-- title_id: 16 hex digits in lower case, only if given or shown.
+- title_id: 16 hex digits in lower case: from the report, a screenshot, or the eShop matches when one is clearly the same game. Otherwise null.
+- developer: the studio that made the game, when you know it for certain (for example "Nintendo EPD" or "Retro Studios"). Otherwise null.
+- publisher: from the eShop match when there is one.
 - platform: "Switch 2" for Switch 2 games and Switch 2 Editions, otherwise "Switch 1".
 - error: an error code like 2002-1002, from the text or a screenshot.
 - Versions: just the number, like "1.4.1", "1.10.0", "20261201.1", "23.0.1".
@@ -305,6 +368,7 @@ function tidy(raw, games, imageCount) {
     missing: short(raw.missing, 300),
     existing: games.find((g) => g.id === raw.existing_id) || null,
     name: short(raw.name, 120),
+    developer: short(raw.developer, 80),
     publisher: short(raw.publisher, 80),
     titleId: typeof raw.title_id === "string" && /^0[0-9a-f]{15}$/i.test(raw.title_id.trim()) ? raw.title_id.trim().toLowerCase() : null,
     platform: raw.platform === "Switch 2" ? "Switch 2" : "Switch 1",
@@ -351,11 +415,12 @@ function apply(data, e, issue, date, saved) {
   if (!game) {
     let id = slug(e.name);
     for (let n = 2; data.games.some((g) => g.id === id); n++) id = `${slug(e.name)}-${n}`;
-    game = { id, name: e.name, publisher: e.publisher, titleId: e.titleId, platform: e.platform, reports: [] };
+    game = { id, name: e.name, developer: e.developer, publisher: e.publisher, titleId: e.titleId, platform: e.platform, icon: null, reports: [] };
     data.games.push(game);
   } else {
     if (!game.titleId && e.titleId) game.titleId = e.titleId;
     if (!game.publisher && e.publisher) game.publisher = e.publisher;
+    if (!game.developer && e.developer) game.developer = e.developer;
   }
   for (const r of e.reports) {
     game.reports.push({
@@ -382,7 +447,8 @@ function table(game, e) {
   const label = { plays: "Plays", issues: "Issues", boots: "Boots", closes: "Closes" };
   const where = { host: "In a host", home: "From HOME" };
   const cell = (v) => (v ? String(v).replace(/\|/g, "\\|") : "–");
-  const lines = [`**${cell(game.name)}**${game.titleId ? ` (${game.titleId})` : ""}, ${game.platform}`, ""];
+  const who = [game.developer && `made by ${cell(game.developer)}`, game.publisher && `published by ${cell(game.publisher)}`].filter(Boolean).join(", ");
+  const lines = [`**${cell(game.name)}**${game.titleId ? ` (${game.titleId})` : ""}, ${game.platform}${who ? `, ${who}` : ""}`, ""];
   lines.push("| How | Status | Error | Game | SeedSwap | kaiHEN | Firmware | Host |", "|---|---|---|---|---|---|---|---|");
   for (const r of e.reports) lines.push(`| ${where[r.mode]} | ${label[r.status]} | ${cell(r.error)} | ${cell(r.gameVersion)} | ${cell(r.seedswap)} | ${cell(r.kaihen)} | ${cell(r.firmware)} | ${cell(r.host)} |`);
   lines.push("");
@@ -430,7 +496,10 @@ async function main() {
   const report = Object.keys(fields).length
     ? Object.entries(fields).map(([k, v]) => `${k}:\n${stripImages(v)}`).join("\n\n")
     : stripImages(body);
-  const prompt = `Games already on the list (id | name | title ID):\n${known}\n\nReport title: ${issue.title}\n\n${report}`.slice(0, MAX_TEXT);
+  const titles = loadTitles();
+  const found = candidates(titles, `${fields.Game || ""} ${issue.title.replace(/^report:\s*/i, "")}`);
+  const matches = found.map((t) => `${t.id} | ${t.name} | ${t.publisher || "?"}`).join("\n") || "(none)";
+  const prompt = `Games already on the list (id | name | title ID):\n${known}\n\neShop matches for the game named in the report (title ID | name | publisher):\n${matches}\n\nReport title: ${issue.title}\n\n${report}`.slice(0, MAX_TEXT);
   const content = [{ type: "input_text", text: prompt }];
   for (const im of images) {
     const mime = im.type === "jpg" ? "image/jpeg" : `image/${im.type}`;
@@ -440,6 +509,18 @@ async function main() {
   const { entry: raw, tier } = await ask([{ role: "user", content }]);
   console.log(`Formatted with ${MODEL} (${tier})`);
   const e = tidy(raw, data.games, images.length);
+  let info = e.titleId ? titles.find((t) => t.id === e.titleId) : null;
+  if (!info && e.name) info = titles.find((t) => t.key === nameKey(e.name)) || null;
+  if (info) {
+    e.titleId = info.id;
+    if (!e.existing) {
+      e.name = info.name;
+      e.existing = data.games.find((g) => g.titleId === info.id || nameKey(g.name) === info.key) || null;
+    }
+    e.publisher = info.publisher || e.publisher;
+    e.developer = info.developer || e.developer;
+    e.platform = info.id.startsWith("04") ? "Switch 2" : e.platform;
+  }
 
   if (!e.usable) {
     await comment(`Couldn't make an entry from this report yet. ${e.missing || ""}\n\nEdit the report to add it and this runs again.`);
@@ -464,6 +545,7 @@ async function main() {
     return path;
   });
   const game = apply(fresh, e, ISSUE, date, saved);
+  if (!game.icon && info) game.icon = await saveIcon(info.icon, game.id);
   writeFileSync(DATA, JSON.stringify(fresh, null, 2) + "\n");
   git("add", "-A", "data", "img");
   if (!git("status", "--porcelain")) {

@@ -68,7 +68,7 @@ function initials(name) {
 }
 
 function tile(game, big) {
-  const t = el("div", { class: big ? "tile big" : "tile", style: `background:${TONES[hash(game.id) % TONES.length]}` });
+  const t = el("div", { class: big ? "tile big" : "tile", style: game.icon ? "" : `background:${TONES[hash(game.id) % TONES.length]}` });
   if (game.icon) t.append(el("img", { src: game.icon, alt: "", loading: "lazy" }));
   else t.append(initials(game.name));
   return t;
@@ -106,7 +106,7 @@ function prepare(game) {
   }
   const tried = Object.values(game.status).filter((s) => s !== "none");
   game.best = tried.length ? tried.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))[0] : "none";
-  game.search = [game.name, game.publisher, game.titleId, ...(game.aliases || [])].filter(Boolean).join(" ").toLowerCase();
+  game.search = [game.name, game.developer, game.publisher, game.titleId, ...(game.aliases || [])].filter(Boolean).join(" ").toLowerCase();
   return game;
 }
 
@@ -248,6 +248,8 @@ function renderDetail() {
     el("button", { class: "chip back", type: "button", onclick: () => go("#/") }, "Back"),
     el("div", { class: "d-head" }, tile(game, true), el("div", { class: "d-title" }, el("h2", null, game.name), el("div", { class: "pub" }, game.publisher || "Unknown"), pills)),
     el("div", { class: "kv" },
+      kv("Developer", game.developer),
+      kv("Publisher", game.publisher),
       kv("Title ID", game.titleId),
       kv("Made for", game.platform || "Switch 1"),
       kv(MODES.host.label, STATUS[game.status.host].label),
