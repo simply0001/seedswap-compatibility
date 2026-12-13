@@ -1,0 +1,26 @@
+{
+  "id": "warioware-move-it",
+  "name": "WarioWare: Move It!",
+  "developer": null,
+  "publisher": "Nintendo",
+  "titleId": "010045b018ec2000",
+  "platform": "Switch 1",
+  "icon": "img/icons/warioware-move-it.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "closes",
+      "host": null,
+      "gameVersion": "1.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The game crashes on startup when launched from HOME.",
+      "fix": null,
+      "images": [],
+      "issue": 11
+    }
+  ]
+}
