@@ -10,19 +10,19 @@
     {
       "date": "2026-12-13",
       "mode": "host",
-      "status": "boots",
-      "host": "Mario Kart World",
+      "status": "plays",
+      "host": "Ocarina of Time",
       "gameVersion": "1.8.0",
       "seedswap": "1.10.0",
       "kaihen": "20261208.1",
       "firmware": "23.0.1",
       "error": null,
-      "notes": "The game reached the title screen when run in a host. The report also names OOT Remake as a host, but does not distinguish which host is shown in the screenshot.",
+      "notes": "Plays, in Ocarina of Time and in its own host.",
       "fix": null,
       "images": [
         {
           "src": "img/mario-kart-world/9-1.jpg",
-          "caption": "Mario Kart World title screen, version 1.8.0"
+          "caption": "Mario Kart World running, version 1.8.0"
         }
       ],
       "issue": 9
@@ -30,19 +30,19 @@
     {
       "date": "2026-12-13",
       "mode": "home",
-      "status": "boots",
+      "status": "plays",
       "host": null,
       "gameVersion": "1.8.0",
       "seedswap": "1.10.0",
       "kaihen": "20261208.1",
       "firmware": "23.0.1",
       "error": null,
-      "notes": "The game reached the title screen from its HOME menu icon.",
+      "notes": "Plays from its own HOME icon.",
       "fix": null,
       "images": [
         {
           "src": "img/mario-kart-world/9-1.jpg",
-          "caption": "Mario Kart World title screen, version 1.8.0"
+          "caption": "Mario Kart World running, version 1.8.0"
         }
       ],
       "issue": 9

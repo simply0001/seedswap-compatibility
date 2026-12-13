@@ -279,7 +279,7 @@ SeedSwap runs Switch 1 and Switch 2 games on a Switch 2 under kaiHEN, two ways:
 - mode "home": the game has its own HOME menu icon.
 If the player ran it both ways, give one report per way. If they don't say which, use "host" unless they mention HOME or an icon.
 
-Status:
+Status comes from the player's answer to "How far did it get?": "It plays" is "plays", "It plays, with problems" is "issues", "Title screen or menus only" is "boots", "It closes or doesn't start" is "closes". When that answer is missing, use "plays" only if the report says they got into the game (a race, a level, a match); a screenshot of a title screen or menu is "boots".
 - "plays": plays fine as far as they got.
 - "issues": plays, but with problems (slowdowns, missing sound, graphics glitches, a part that closes).
 - "boots": reaches the title screen or menus but not into the game.
@@ -636,7 +636,10 @@ async function main() {
 
   const shots = e.reports.reduce((n, r) => n + r.images.length, 0);
   const extra = failed.length ? `\n\n${failed.length} image${failed.length === 1 ? "" : "s"} couldn't be read. Use PNG, JPEG or WebP under 10 MB.` : "";
-  await comment(`${MARK}:\n\n${table(game, e)}\n\n${shots ? `${shots} screenshot${shots === 1 ? "" : "s"} kept. ` : ""}It goes on the list once ${pr.html_url} is merged. Edit the report to change it.${extra}`);
+  const ask = e.reports.some((r) => r.status === "boots") && !/^(It plays|It closes)/i.test(fields["How far did it get?"] || "")
+    ? "\n\nThis says it only reaches the title screen or menus. If it plays past that, please edit the report to say so."
+    : "";
+  await comment(`${MARK}:\n\n${table(game, e)}${ask}\n\n${shots ? `${shots} screenshot${shots === 1 ? "" : "s"} kept. ` : ""}It goes on the list once ${pr.html_url} is merged. Edit the report to change it.${extra}`);
 }
 
 main().catch((e) => {

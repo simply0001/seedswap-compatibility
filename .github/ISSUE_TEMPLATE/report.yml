@@ -20,11 +20,22 @@ body:
         - Both
     validations:
       required: false
+  - type: dropdown
+    id: far
+    attributes:
+      label: How far did it get?
+      options:
+        - It plays
+        - It plays, with problems
+        - Title screen or menus only
+        - It closes or doesn't start
+    validations:
+      required: true
   - type: textarea
     id: what
     attributes:
       label: What happened
-      description: Did it start? Did it play? Any error codes? Write it any way you like.
+      description: Did you get into the game, like a race, a level or a match? Any error codes? Write it any way you like.
     validations:
       required: true
   - type: input
