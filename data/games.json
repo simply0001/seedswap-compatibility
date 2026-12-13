@@ -83,6 +83,32 @@
       ]
     },
     {
+      "id": "pokemon-pokopia",
+      "name": "Pokémon Pokopia",
+      "developer": null,
+      "publisher": null,
+      "titleId": null,
+      "platform": "Switch 2",
+      "icon": null,
+      "reports": [
+        {
+          "date": "2026-12-13",
+          "mode": "home",
+          "status": "closes",
+          "host": null,
+          "gameVersion": "3.0.0",
+          "seedswap": "1.9.0",
+          "kaihen": null,
+          "firmware": null,
+          "error": "2021-0008",
+          "notes": "The game closed at launch because its HOME signature did not allow a system service it requested.",
+          "fix": "Fixed in SeedSwap 1.10.0.",
+          "images": [],
+          "issue": 3
+        }
+      ]
+    },
+    {
       "id": "super-mario-odyssey",
       "name": "Super Mario Odyssey",
       "developer": "Nintendo EPD",
