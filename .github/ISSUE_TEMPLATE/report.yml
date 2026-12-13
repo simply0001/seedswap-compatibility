@@ -1,0 +1,44 @@
+name: Game report
+description: Say how a game ran with SeedSwap.
+title: "Report: "
+labels: ["report"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      placeholder: Super Mario Odyssey
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How did you run it?
+      options:
+        - In a host
+        - From HOME
+        - Both
+    validations:
+      required: false
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Did it start? Did it play? Any error codes? Write it any way you like.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Whatever you know. Leave it empty if you're not sure.
+      placeholder: Game 1.4.1, SeedSwap 1.10.0, kaiHEN 20261201.1, host Seedsow Lullaby
+    validations:
+      required: false
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Error screens help the most.
+    validations:
+      required: false

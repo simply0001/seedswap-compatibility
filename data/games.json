@@ -1,0 +1,138 @@
+{
+  "games": [
+    {
+      "id": "donkey-kong-bananza",
+      "name": "Donkey Kong Bananza",
+      "publisher": "Nintendo",
+      "titleId": null,
+      "platform": "Switch 2",
+      "reports": [
+        {
+          "date": "2026-11-28",
+          "mode": "home",
+          "status": "plays",
+          "host": null,
+          "gameVersion": null,
+          "seedswap": "1.0.1",
+          "kaihen": null,
+          "firmware": "23.0.1",
+          "error": null,
+          "notes": "Loads from its own HOME icon and plays.",
+          "images": [],
+          "issue": null
+        },
+        {
+          "date": "2026-11-27",
+          "mode": "host",
+          "status": "plays",
+          "host": "Pokopia",
+          "gameVersion": null,
+          "seedswap": "1.0.1",
+          "kaihen": null,
+          "firmware": "23.0.1",
+          "error": null,
+          "notes": "Plays in Pokopia.",
+          "images": [],
+          "issue": null
+        }
+      ]
+    },
+    {
+      "id": "pikmin-3-deluxe",
+      "name": "Pikmin 3 Deluxe",
+      "publisher": "Nintendo",
+      "titleId": "0100f4c009322000",
+      "platform": "Switch 1",
+      "reports": [
+        {
+          "date": "2026-12-02",
+          "mode": "host",
+          "status": "plays",
+          "host": "SmileBASIC 4",
+          "gameVersion": "1.1.3",
+          "seedswap": "1.2.0",
+          "kaihen": "20261201.1",
+          "firmware": "23.0.1",
+          "error": null,
+          "notes": "Loads and plays in Seedsow Lullaby and in SmileBASIC 4.",
+          "images": [],
+          "issue": null
+        },
+        {
+          "date": "2026-12-02",
+          "mode": "home",
+          "status": "closes",
+          "host": null,
+          "gameVersion": "1.1.3",
+          "seedswap": "1.2.0",
+          "kaihen": "20261201.1",
+          "firmware": "23.0.1",
+          "error": "2123-5692",
+          "notes": "Closes about 2 seconds after its loading screen with a GPU error. Run it in a host instead.",
+          "images": [],
+          "issue": null
+        }
+      ]
+    },
+    {
+      "id": "super-mario-odyssey",
+      "name": "Super Mario Odyssey",
+      "publisher": "Nintendo",
+      "titleId": "0100000000010000",
+      "platform": "Switch 1",
+      "reports": [
+        {
+          "date": "2026-12-01",
+          "mode": "home",
+          "status": "plays",
+          "host": null,
+          "gameVersion": "1.4.1",
+          "seedswap": "1.3.0",
+          "kaihen": "20261201.1",
+          "firmware": "23.0.1",
+          "error": null,
+          "notes": "Starts from its own HOME icon and plays.",
+          "images": [],
+          "issue": null
+        },
+        {
+          "date": "2026-11-20",
+          "mode": "host",
+          "status": "plays",
+          "host": "Seedsow Lullaby",
+          "gameVersion": "1.0.0",
+          "seedswap": null,
+          "kaihen": null,
+          "firmware": "23.0.1",
+          "error": null,
+          "notes": "Plays in Seedsow Lullaby.",
+          "images": [],
+          "issue": null
+        }
+      ]
+    },
+    {
+      "id": "super-smash-bros-ultimate",
+      "name": "Super Smash Bros. Ultimate",
+      "publisher": "Nintendo",
+      "titleId": "01006a800016e000",
+      "platform": "Switch 1",
+      "reports": [
+        {
+          "date": "2026-12-03",
+          "mode": "home",
+          "status": "plays",
+          "host": null,
+          "gameVersion": null,
+          "seedswap": "1.5.0",
+          "kaihen": "20261201.1",
+          "firmware": "23.0.1",
+          "error": null,
+          "notes": "Plays from HOME. DLC added with Add DLC shows up in the game.",
+          "images": [],
+          "issue": null
+        }
+      ]
+    }
+  ]
+}

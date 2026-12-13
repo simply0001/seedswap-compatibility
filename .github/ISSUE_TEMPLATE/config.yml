@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: SeedSwap bugs
+    url: https://github.com/Hinoaaaaaf212/SeedSwap/issues
+    about: Problems with SeedSwap itself go here.

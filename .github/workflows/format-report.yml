@@ -1,0 +1,39 @@
+name: Format report
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: report-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    if: >-
+      github.event.issue.state == 'open' &&
+      github.event.issue.user.type != 'Bot' &&
+      (contains(github.event.issue.labels.*.name, 'report') ||
+       contains(github.event.issue.body, '### What happened'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/format-report.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6-luna' }}
+          OPENAI_SERVICE_TIER: ${{ vars.OPENAI_SERVICE_TIER || 'flex' }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}

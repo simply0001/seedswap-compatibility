@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeedSwap Compatibility</title>
+<meta name="description" content="Which games run with SeedSwap on a Switch 2, in a host and from the HOME menu.">
+<meta name="theme-color" content="#17191a">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ubuntu.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#/">
+      <span class="dot"></span>
+      <span class="name">SeedSwap</span>
+      <span class="sub">Compatibility</span>
+    </a>
+    <a class="gh" id="gh-link" href="#" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <nav class="side" id="side">
+    <a href="#/" data-page="games" class="pill-link">Games</a>
+    <a href="#/report" data-page="report" class="pill-link">Add a report</a>
+    <a href="#/about" data-page="about" class="pill-link">About</a>
+    <div class="side-foot">
+      <span class="label">Firmware</span>
+      <span class="value">23.0.1</span>
+    </div>
+  </nav>
+
+  <main class="main" id="main">
+    <section class="page games-page" id="page-games">
+      <div class="list-col">
+        <div class="tools">
+          <input id="search" type="search" placeholder="Search games or title IDs" autocomplete="off" spellcheck="false">
+          <div class="filters" id="filters"></div>
+          <div class="modes" id="modes"></div>
+        </div>
+        <ul class="list" id="list"></ul>
+        <p class="empty" id="empty" hidden>No games match.</p>
+      </div>
+      <aside class="detail" id="detail"></aside>
+    </section>
+
+    <section class="page text-page" id="page-report" hidden>
+      <div class="panel prose">
+        <h1>Add a report</h1>
+        <p>Tried a game with SeedSwap? Say how it went. Write it any way you like and add screenshots. GPT-6 Luna turns it into an entry for this list, and it goes up once it's checked.</p>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><div><b>Open a report</b><span>On GitHub. You need an account.</span></div></div>
+          <div class="step"><span class="num">2</span><div><b>Say what happened</b><span>The game, its version, how you ran it and what you saw. Drop in screenshots of errors or the game running.</span></div></div>
+          <div class="step"><span class="num">3</span><div><b>Check the entry</b><span>A reply shows the entry it made. Edit your report to change it.</span></div></div>
+        </div>
+        <a class="action" id="report-link" href="#" target="_blank" rel="noopener">Write a report</a>
+        <div class="note">
+          <b>Helps the most</b>
+          <span>Error codes, like 2002-1002. The game's version and update. In a host or from HOME, and which host. The SeedSwap and kaiHEN versions.</span>
+        </div>
+        <div class="note warn">
+          <b>Don't share</b>
+          <span>Keys, dumps, download links or your console's serial number. Reports are public.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page text-page" id="page-about" hidden>
+      <div class="panel prose">
+        <h1>About</h1>
+        <p><a href="https://github.com/Hinoaaaaaf212/SeedSwap" target="_blank" rel="noopener">SeedSwap</a> runs Switch 1 and Switch 2 games on a Switch 2 under kaiHEN, in place of a game you have installed (a host) or from the HOME menu with their own icon.</p>
+        <p>This list comes from people's reports. A game can work for one person and not another, so each entry keeps every report with its versions.</p>
+        <h2>What the labels mean</h2>
+        <dl class="legend" id="legend"></dl>
+        <h2>In a host or from HOME</h2>
+        <p><b>In a host</b>: SeedSwap runs the game in place of another installed game, like Seedsow Lullaby or SmileBASIC 4.</p>
+        <p><b>From HOME</b>: the game has its own HOME menu icon.</p>
+        <h2>The data</h2>
+        <p>Everything is in <a href="data/games.json">data/games.json</a>. Fixes go through a pull request on <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span class="stat" id="stat"></span>
+    <span class="hints">
+      <span class="hint"><kbd>/</kbd>Search</span>
+      <span class="hint"><kbd>&uarr;</kbd><kbd>&darr;</kbd>Choose</span>
+      <span class="hint"><kbd>L</kbd><kbd>R</kbd>Pages</span>
+    </span>
+  </footer>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <img id="viewer-img" alt="">
+  <span class="viewer-cap" id="viewer-cap"></span>
+</div>
+</body>
+</html>
