@@ -1,0 +1,46 @@
+{
+  "id": "nintendo-switch-sports",
+  "name": "Nintendo Switch Sports",
+  "developer": "Nintendo EPD",
+  "publisher": "Nintendo",
+  "titleId": "0100d2f00d5c0000",
+  "platform": "Switch 1",
+  "icon": "img/icons/nintendo-switch-sports.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "host",
+      "status": "plays",
+      "host": "Ocarina of Time",
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261208.1",
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "The game played in a host. The report lists Ocarina of Time as a host.",
+      "fix": null,
+      "images": [],
+      "issue": 5
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261208.1",
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "The game played from its HOME menu icon.",
+      "fix": null,
+      "images": [
+        {
+          "src": "img/nintendo-switch-sports/5-1.jpg",
+          "caption": "Nintendo Switch Sports running from HOME"
+        }
+      ],
+      "issue": 5
+    }
+  ]
+}
