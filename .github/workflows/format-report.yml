@@ -16,7 +16,8 @@ concurrency:
 jobs:
   format:
     if: >-
-      github.event.issue.state == 'open' &&
+      (github.event.issue.state == 'open' ||
+       (github.event.action == 'edited' && contains(github.event.issue.labels.*.name, 'already listed'))) &&
       github.event.issue.user.type != 'Bot' &&
       (contains(github.event.issue.labels.*.name, 'report') ||
        contains(github.event.issue.body, '### What happened'))

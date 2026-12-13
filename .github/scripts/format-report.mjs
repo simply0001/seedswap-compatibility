@@ -20,6 +20,8 @@ const MAX_TEXT = 40000;
 const ERRORS = "data/errors.json";
 const SEEDSWAP = env.SEEDSWAP_REPO || "Hinoaaaaaf212/SeedSwap";
 const MARK = "Here's the entry made from this report";
+const ASKED = "Couldn't make an entry";
+const LISTED = "This is already on the list";
 const IMAGE_HOSTS = [
   /^https:\/\/github\.com\/user-attachments\/assets\/[\w-]+$/,
   /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/assets\/\d+\/[\w-]+$/,
@@ -245,10 +247,11 @@ const text = { type: "string" };
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["usable", "missing", "existing_id", "name", "developer", "publisher", "title_id", "platform", "reports"],
+  required: ["usable", "missing", "new_details", "existing_id", "name", "developer", "publisher", "title_id", "platform", "reports"],
   properties: {
     usable: { type: "boolean" },
     missing: nullable(text),
+    new_details: { type: "boolean" },
     existing_id: nullable(text),
     name: text,
     developer: nullable(text),
@@ -294,7 +297,7 @@ SeedSwap runs Switch 1 and Switch 2 games on a Switch 2 under kaiHEN, two ways:
 - mode "home": the game has its own HOME menu icon.
 If the player ran it both ways, give one report per way. If they don't say which, use "host" unless they mention HOME or an icon.
 
-Status comes from the player's answer to "How far did it get?": "It plays" is "plays", "It plays, with problems" is "issues", "Title screen or menus only" is "boots", "It closes or doesn't start" is "closes". When that answer is missing, use "plays" only if the report says they got into the game (a race, a level, a match); a screenshot of a title screen or menu is "boots".
+Status comes from the player's answer to "How far did it get?": "It plays" is "plays", "It plays, with problems" is "issues", "Title screen or menus only" is "boots", "It closes or doesn't start" is "closes". When that answer is missing, go by the player's words: "plays", "works" or "runs" is "plays" unless they say it stops at the title screen or menus.
 - "plays": plays fine as far as they got.
 - "issues": plays, but with problems (slowdowns, missing sound, graphics glitches, a part that closes).
 - "boots": reaches the title screen or menus but not into the game.
@@ -314,6 +317,7 @@ Rules:
 - notes: one or two short, plain sentences in English about what happened. When the error code is in the known error list, say what it means in plain words instead of only repeating the code. No first person, no names, no hype, no emoji.
 - fix: what helps, in one short plain sentence, or null. Take it only from the report, the known error list, SeedSwap's release notes or earlier reports for this game. When a SeedSwap release newer than the one in the report fixed this problem, name that version (for example "Fixed in SeedSwap 1.5.0: convert the game again."). Never make up a fix.
 - images: screenshots worth keeping (index from 0 in the order given), with a short plain caption like "Error 2002-1002 at launch". Skip unrelated or unreadable ones.
+- new_details: false only when every fact in the report is already in an earlier report for this same game: same way of running it, same result, and no problem, glitch, part that works or fails, setting, update, DLC, mod, workaround, version, host or error that the earlier reports don't already mention. Otherwise true. When there are no earlier reports for this game, or you aren't sure, true.
 - If no game can be identified or it's unclear whether it worked, set usable to false and put one short, plain question for the player in missing. Otherwise usable is true and missing is null.`;
 
 async function ask(input) {
@@ -385,6 +389,7 @@ function slug(name) {
 function tidy(raw, games, imageCount) {
   const e = {
     usable: raw.usable === true,
+    newDetails: raw.new_details !== false,
     missing: short(raw.missing, 300),
     existing: games.find((g) => g.id === raw.existing_id) || null,
     name: short(raw.name, 120),
@@ -533,9 +538,9 @@ function earlier(games, text) {
   }).slice(0, 3);
   const lines = [];
   for (const g of near) {
-    for (const r of (g.reports || []).slice(0, 6)) {
+    for (const r of (g.reports || []).slice(0, 12)) {
       if (r.issue === ISSUE) continue;
-      lines.push(`${g.name} | ${r.mode} | ${r.status} | ${r.error || "-"} | SeedSwap ${r.seedswap || "?"} | ${r.date} | ${r.notes || ""}${r.fix ? ` | What helps: ${r.fix}` : ""}`);
+      lines.push(`${g.name} | ${r.mode} | ${r.status} | ${r.error || "-"} | game ${r.gameVersion || "?"} | SeedSwap ${r.seedswap || "?"} | kaiHEN ${r.kaihen || "?"} | firmware ${r.firmware || "?"} | host ${r.host || "-"} | ${r.date} | ${r.notes || ""}${r.fix ? ` | What helps: ${r.fix}` : ""}`);
     }
   }
   return lines.join("\n") || "(none)";
@@ -543,11 +548,15 @@ function earlier(games, text) {
 
 async function comment(body) {
   const list = await gh(`/repos/${REPO}/issues/${ISSUE}/comments?per_page=100`);
-  const mine = list.find((c) => c.user && c.user.type === "Bot" && c.body.startsWith(MARK));
-  const asked = list.find((c) => c.user && c.user.type === "Bot" && c.body.startsWith("Couldn't make an entry"));
-  const target = body.startsWith(MARK) ? mine : asked;
+  const mark = [MARK, ASKED, LISTED].find((m) => body.startsWith(m));
+  const target = list.find((c) => c.user && c.user.type === "Bot" && c.body.startsWith(mark));
   if (target) await gh(`/repos/${REPO}/issues/comments/${target.id}`, { method: "PATCH", body: { body } });
   else await gh(`/repos/${REPO}/issues/${ISSUE}/comments`, { method: "POST", body: { body } });
+  for (const c of list) {
+    if (c.user && c.user.type === "Bot" && [MARK, ASKED, LISTED].some((m) => m !== mark && c.body.startsWith(m))) {
+      await gh(`/repos/${REPO}/issues/comments/${c.id}`, { method: "DELETE" });
+    }
+  }
 }
 
 async function label(name, on) {
@@ -555,6 +564,27 @@ async function label(name, on) {
     if (on) await gh(`/repos/${REPO}/issues/${ISSUE}/labels`, { method: "POST", body: { labels: [name] } });
     else await gh(`/repos/${REPO}/issues/${ISSUE}/labels/${encodeURIComponent(name)}`, { method: "DELETE" });
   } catch {}
+}
+
+const sameText = (a, b) => nameKey(a) === nameKey(b);
+const sameVersion = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+
+function coveredBy(n, reports) {
+  return reports.find((r) =>
+    r.issue !== ISSUE &&
+    r.mode === n.mode &&
+    r.status === n.status &&
+    (r.error || null) === (n.error || null) &&
+    (!n.host || (r.host && sameText(n.host, r.host))) &&
+    ["gameVersion", "seedswap", "kaihen", "firmware"].every((f) => !n[f] || (r[f] && sameVersion(n[f], r[f]))) &&
+    (!n.fix || r.fix) &&
+    (!n.images.length || (r.images || []).length)
+  ) || null;
+}
+
+async function setOpen(open) {
+  if (open) await gh(`/repos/${REPO}/issues/${ISSUE}`, { method: "PATCH", body: { state: "open" } });
+  else await gh(`/repos/${REPO}/issues/${ISSUE}`, { method: "PATCH", body: { state: "closed", state_reason: "not_planned" } });
 }
 
 async function main() {
@@ -585,7 +615,7 @@ async function main() {
   const found = candidates(titles, `${fields.Game || ""} ${issue.title.replace(/^report:\s*/i, "")}`);
   const matches = found.map((t) => `${t.id} | ${t.name} | ${t.publisher || "?"}`).join("\n") || "(none)";
   const named = `${fields.Game || ""} ${issue.title.replace(/^report:\s*/i, "")}`;
-  const context = `Known error codes:\n${knownErrors()}\n\nSeedSwap's release notes, newest first:\n${await releaseNotes()}\n\nEarlier reports for this game (name | how | status | error | SeedSwap | date | notes):\n${earlier(data.games, named)}`;
+  const context = `Known error codes:\n${knownErrors()}\n\nSeedSwap's release notes, newest first:\n${await releaseNotes()}\n\nEarlier reports for this game (name | how | status | error | versions | host | date | notes):\n${earlier(data.games, named)}`;
   const prompt = `${context.slice(0, MAX_TEXT)}\n\nGames already on the list (id | name | title ID):\n${known}\n\neShop matches for the game named in the report (title ID | name | publisher):\n${matches}\n\nReport title: ${issue.title}\n\n${report.slice(0, 12000)}`;
   const content = [{ type: "input_text", text: prompt }];
   for (const im of images) {
@@ -616,8 +646,12 @@ async function main() {
   }
 
   if (!e.usable) {
-    await comment(`Couldn't make an entry from this report yet. ${e.missing || ""}\n\nEdit the report to add it and this runs again.`);
+    await comment(`${ASKED} from this report yet. ${e.missing || ""}\n\nEdit the report to add it and this runs again.`);
     await label("needs info", true);
+    if (issue.state !== "open") {
+      await setOpen(true);
+      await label("already listed", false);
+    }
     return;
   }
   await label("needs info", false);
@@ -627,6 +661,22 @@ async function main() {
   git("fetch", "origin", BASE);
   git("checkout", "-B", branch, `origin/${BASE}`);
   const fresh = loadGames();
+  const listed = e.existing && fresh.games.find((g) => g.id === e.existing.id);
+  const same = listed && !e.newDetails ? e.reports.map((n) => coveredBy(n, listed.reports || [])) : [];
+  if (same.length && same.every(Boolean)) {
+    const from = [...new Set(same.map((r) => r.issue).filter(Boolean))].map((n) => `#${n}`);
+    console.log(`Adds nothing to ${listed.name}${from.length ? ` (same as ${from.join(", ")})` : ""}`);
+    const owner = REPO.split("/")[0];
+    for (const pr of await gh(`/repos/${REPO}/pulls?state=open&head=${encodeURIComponent(`${owner}:report-${ISSUE}`)}`)) {
+      await gh(`/repos/${REPO}/pulls/${pr.number}`, { method: "PATCH", body: { state: "closed" } });
+    }
+    await comment(`${LISTED}: ${listed.name}${from.length ? ` (${from.join(", ")})` : ""} already says the same thing, with the same versions, so this wasn't added.\n\nIf something was different, like a newer version, another host, how far it got, or a problem you hit, edit the report to say so and it's checked again.`);
+    await label("already listed", true);
+    if (issue.state === "open") await setOpen(false);
+    return;
+  }
+  if (issue.state !== "open") await setOpen(true);
+  await label("already listed", false);
   const before = new Map(fresh.games.map((g) => [g.id, JSON.stringify(g, null, 2) + "\n"]));
   for (const dir of readdirSync("img", { withFileTypes: true })) {
     if (!dir.isDirectory()) continue;

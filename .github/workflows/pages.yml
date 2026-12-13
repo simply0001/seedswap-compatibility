@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -23,7 +23,6 @@ jobs:
     steps:
       - run: |
           git clone -q --depth=1 --no-tags "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
-          git checkout -q "$GITHUB_SHA"
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: mkdir _site && cp -r index.html .nojekyll assets data img licenses _site/ && rm -rf _site/data/games
