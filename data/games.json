@@ -42,6 +42,47 @@
       ]
     },
     {
+      "id": "mario-kart-8-deluxe",
+      "name": "Mario Kart 8 Deluxe",
+      "developer": null,
+      "publisher": "Nintendo",
+      "titleId": "0100152000022000",
+      "platform": "Switch 1",
+      "icon": "img/icons/mario-kart-8-deluxe.jpg",
+      "reports": [
+        {
+          "date": "2026-12-13",
+          "mode": "host",
+          "status": "plays",
+          "host": "Seedsow Lullaby",
+          "gameVersion": "3.0.1",
+          "seedswap": "1.10.0",
+          "kaihen": "20261201.1",
+          "firmware": "23.0.1",
+          "error": null,
+          "notes": "Starts in Seedsow Lullaby and races play fine.",
+          "fix": null,
+          "images": [],
+          "issue": 1
+        },
+        {
+          "date": "2026-12-13",
+          "mode": "home",
+          "status": "closes",
+          "host": null,
+          "gameVersion": "3.0.1",
+          "seedswap": "1.10.0",
+          "kaihen": "20261201.1",
+          "firmware": "23.0.1",
+          "error": "2155-8007",
+          "notes": "Closes at launch because the console could not check the game's licence.",
+          "fix": "Run the game in a host instead of from HOME.",
+          "images": [],
+          "issue": 1
+        }
+      ]
+    },
+    {
       "id": "pikmin-3-deluxe",
       "name": "Pikmin 3 Deluxe",
       "developer": "Nintendo EPD",
