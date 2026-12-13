@@ -21,6 +21,36 @@
       "fix": null,
       "images": [],
       "issue": 19
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "host",
+      "status": "issues",
+      "host": null,
+      "gameVersion": "1.0.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261201.1",
+      "firmware": null,
+      "error": null,
+      "notes": "After pressing Start and selecting a user linked to a Nintendo Account, the game crashes. It works with a user who has no linked Nintendo Account.",
+      "fix": "Use a user with no linked Nintendo Account.",
+      "images": [],
+      "issue": 23
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "issues",
+      "host": null,
+      "gameVersion": "1.0.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261201.1",
+      "firmware": null,
+      "error": null,
+      "notes": "After pressing Start and selecting a user linked to a Nintendo Account, the game crashes. It works with a user who has no linked Nintendo Account.",
+      "fix": "Use a user with no linked Nintendo Account.",
+      "images": [],
+      "issue": 23
     }
   ]
 }
