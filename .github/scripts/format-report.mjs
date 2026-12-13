@@ -288,7 +288,8 @@ Status comes from the player's answer to "How far did it get?": "It plays" is "p
 Rules:
 - Use only facts from the report and screenshots. Use null for anything not given. Never guess versions.
 - name: the game's usual English name. existing_id: the id from the list below when it is the same game, otherwise null.
-- title_id: 16 hex digits in lower case: from the report, a screenshot, or the eShop matches when one is clearly the same game. Otherwise null.
+- title_id: 16 hex digits in lower case: from the report, a screenshot, or an eShop match with exactly the same name. A different edition or a similar name (for example "Nintendo Switch Sports" for "Nintendo Switch Sports Resort") is not a match. Otherwise null.
+- name: keep the game the player names; never swap it for a similar eShop name.
 - developer: the studio that made the game (for example "Nintendo EPD" or "Retro Studios") when it is well known. Otherwise null.
 - publisher: from the eShop match when there is one.
 - platform: "Switch 2" for Switch 2 games and Switch 2 Editions, otherwise "Switch 1".
@@ -580,7 +581,13 @@ async function main() {
   const { entry: raw, tier } = await ask([{ role: "user", content }]);
   console.log(`Formatted with ${MODEL} (${tier})`);
   const e = tidy(raw, data.games, images.length);
+  const idGiven = e.titleId && body.toLowerCase().includes(e.titleId);
   let info = e.titleId ? titles.find((t) => t.id === e.titleId) : null;
+  if (info && !idGiven && info.key !== nameKey(e.name)) {
+    console.log(`eShop match ${info.id} (${info.name}) dropped: the report names ${e.name}`);
+    info = null;
+    e.titleId = null;
+  }
   if (!info && e.name) info = titles.find((t) => t.key === nameKey(e.name)) || null;
   if (info) {
     e.titleId = info.id;
@@ -636,10 +643,10 @@ async function main() {
 
   const shots = e.reports.reduce((n, r) => n + r.images.length, 0);
   const extra = failed.length ? `\n\n${failed.length} image${failed.length === 1 ? "" : "s"} couldn't be read. Use PNG, JPEG or WebP under 10 MB.` : "";
-  const ask = e.reports.some((r) => r.status === "boots") && !/^(It plays|It closes)/i.test(fields["How far did it get?"] || "")
+  const askMore = e.reports.some((r) => r.status === "boots") && !/^(It plays|It closes)/i.test(fields["How far did it get?"] || "")
     ? "\n\nThis says it only reaches the title screen or menus. If it plays past that, please edit the report to say so."
     : "";
-  await comment(`${MARK}:\n\n${table(game, e)}${ask}\n\n${shots ? `${shots} screenshot${shots === 1 ? "" : "s"} kept. ` : ""}It goes on the list once ${pr.html_url} is merged. Edit the report to change it.${extra}`);
+  await comment(`${MARK}:\n\n${table(game, e)}${askMore}\n\n${shots ? `${shots} screenshot${shots === 1 ? "" : "s"} kept. ` : ""}It goes on the list once ${pr.html_url} is merged. Edit the report to change it.${extra}`);
 }
 
 main().catch((e) => {

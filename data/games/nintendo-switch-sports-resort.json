@@ -1,11 +1,11 @@
 {
-  "id": "nintendo-switch-sports",
-  "name": "Nintendo Switch Sports",
-  "developer": "Nintendo EPD",
+  "id": "nintendo-switch-sports-resort",
+  "name": "Nintendo Switch Sports Resort",
+  "developer": null,
   "publisher": "Nintendo",
-  "titleId": "0100d2f00d5c0000",
-  "platform": "Switch 1",
-  "icon": "img/icons/nintendo-switch-sports.jpg",
+  "titleId": "04008e001f098000",
+  "platform": "Switch 2",
+  "icon": null,
   "reports": [
     {
       "date": "2026-12-13",
@@ -36,7 +36,7 @@
       "fix": null,
       "images": [
         {
-          "src": "img/nintendo-switch-sports/5-1.jpg",
+          "src": "img/nintendo-switch-sports-resort/5-1.jpg",
           "caption": "Nintendo Switch Sports running from HOME"
         }
       ],
