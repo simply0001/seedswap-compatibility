@@ -1,0 +1,26 @@
+{
+  "id": "arcade-archives-elevator-action",
+  "name": "Arcade Archives ELEVATOR ACTION",
+  "developer": "HAMSTER",
+  "publisher": "HAMSTER",
+  "titleId": "0100bf8006ec6000",
+  "platform": "Switch 1",
+  "icon": "img/icons/arcade-archives-elevator-action.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "issues",
+      "host": null,
+      "gameVersion": "1.0.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261201.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The game crashes after pressing Start to begin. The report says this also affects other Arcade Archives games that do not ask the player to select a user at boot.",
+      "fix": null,
+      "images": [],
+      "issue": 19
+    }
+  ]
+}
