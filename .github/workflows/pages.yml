@@ -26,8 +26,8 @@ jobs:
           git checkout -q "$GITHUB_SHA"
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: node -e "JSON.parse(require('fs').readFileSync('data/games.json','utf8'))"
-      - run: mkdir _site && cp -r index.html .nojekyll assets data img licenses _site/
+      - run: mkdir _site && cp -r index.html .nojekyll assets data img licenses _site/ && rm -rf _site/data/games
+      - run: node .github/scripts/build-data.mjs _site/data/games.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

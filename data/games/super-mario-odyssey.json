@@ -1,0 +1,41 @@
+{
+  "id": "super-mario-odyssey",
+  "name": "Super Mario Odyssey",
+  "developer": "Nintendo EPD",
+  "publisher": "Nintendo",
+  "titleId": "0100000000010000",
+  "platform": "Switch 1",
+  "icon": "img/icons/super-mario-odyssey.jpg",
+  "reports": [
+    {
+      "date": "2026-12-01",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.4.1",
+      "seedswap": "1.3.0",
+      "kaihen": "20261201.1",
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "Starts from its own HOME icon and plays.",
+      "fix": null,
+      "images": [],
+      "issue": null
+    },
+    {
+      "date": "2026-11-20",
+      "mode": "host",
+      "status": "plays",
+      "host": "Seedsow Lullaby",
+      "gameVersion": "1.0.0",
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "Plays in Seedsow Lullaby.",
+      "fix": null,
+      "images": [],
+      "issue": null
+    }
+  ]
+}

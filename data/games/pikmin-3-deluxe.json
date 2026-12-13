@@ -1,0 +1,41 @@
+{
+  "id": "pikmin-3-deluxe",
+  "name": "Pikmin 3 Deluxe",
+  "developer": "Nintendo EPD",
+  "publisher": "Nintendo",
+  "titleId": "0100f4c009322000",
+  "platform": "Switch 1",
+  "icon": "img/icons/pikmin-3-deluxe.jpg",
+  "reports": [
+    {
+      "date": "2026-12-02",
+      "mode": "host",
+      "status": "plays",
+      "host": "SmileBASIC 4",
+      "gameVersion": "1.1.3",
+      "seedswap": "1.2.0",
+      "kaihen": "20261201.1",
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "Loads and plays in Seedsow Lullaby and in SmileBASIC 4.",
+      "fix": null,
+      "images": [],
+      "issue": null
+    },
+    {
+      "date": "2026-12-02",
+      "mode": "home",
+      "status": "closes",
+      "host": null,
+      "gameVersion": "1.1.3",
+      "seedswap": "1.2.0",
+      "kaihen": "20261201.1",
+      "firmware": "23.0.1",
+      "error": "2123-5692",
+      "notes": "Closes about 2 seconds after its loading screen because the system reports a GPU error for it.",
+      "fix": "Run it in a host instead.",
+      "images": [],
+      "issue": null
+    }
+  ]
+}

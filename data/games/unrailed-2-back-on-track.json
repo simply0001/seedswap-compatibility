@@ -1,0 +1,26 @@
+{
+  "id": "unrailed-2-back-on-track",
+  "name": "Unrailed 2: Back on Track",
+  "developer": null,
+  "publisher": "Indoor Astronaut",
+  "titleId": "01006d00241e6000",
+  "platform": "Switch 1",
+  "icon": "img/icons/unrailed-2-back-on-track.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "458752",
+      "seedswap": "1.10.0",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The Switch 1 NSP appears as a Switch 2 Edition in the title entry. The game plays fine from HOME.",
+      "fix": null,
+      "images": [],
+      "issue": 15
+    }
+  ]
+}

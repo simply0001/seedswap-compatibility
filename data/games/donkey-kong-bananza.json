@@ -1,0 +1,41 @@
+{
+  "id": "donkey-kong-bananza",
+  "name": "Donkey Kong Bananza",
+  "developer": "Nintendo EPD",
+  "publisher": "Nintendo",
+  "titleId": "040074a01bf12000",
+  "platform": "Switch 2",
+  "icon": "img/icons/donkey-kong-bananza.jpg",
+  "reports": [
+    {
+      "date": "2026-11-28",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": "1.0.1",
+      "kaihen": null,
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "Loads from its own HOME icon and plays.",
+      "fix": null,
+      "images": [],
+      "issue": null
+    },
+    {
+      "date": "2026-11-27",
+      "mode": "host",
+      "status": "plays",
+      "host": "Pokopia",
+      "gameVersion": null,
+      "seedswap": "1.0.1",
+      "kaihen": null,
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "Plays in Pokopia.",
+      "fix": null,
+      "images": [],
+      "issue": null
+    }
+  ]
+}

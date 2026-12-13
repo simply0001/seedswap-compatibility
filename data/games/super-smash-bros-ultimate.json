@@ -1,0 +1,26 @@
+{
+  "id": "super-smash-bros-ultimate",
+  "name": "Super Smash Bros. Ultimate",
+  "developer": "Bandai Namco Studios, Sora Ltd.",
+  "publisher": "Nintendo",
+  "titleId": "01006a800016e000",
+  "platform": "Switch 1",
+  "icon": "img/icons/super-smash-bros-ultimate.jpg",
+  "reports": [
+    {
+      "date": "2026-12-03",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": "1.5.0",
+      "kaihen": "20261201.1",
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "Plays from HOME. DLC added with Add DLC shows up in the game.",
+      "fix": null,
+      "images": [],
+      "issue": null
+    }
+  ]
+}

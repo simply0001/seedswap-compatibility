@@ -13,7 +13,7 @@ const FALLBACK = env.OPENAI_FALLBACK_TIER === undefined ? "auto" : env.OPENAI_FA
 const BASE = env.BASE_BRANCH || "main";
 const TITLEDB = env.TITLEDB;
 const ICON_HOST = /^https:\/\/img-eshop\.cdn\.nintendo\.net\/\S+$/;
-const DATA = "data/games.json";
+const GAMES = "data/games";
 const MAX_IMAGES = 6;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const MAX_TEXT = 40000;
@@ -415,6 +415,27 @@ function tidy(raw, games, imageCount) {
   return e;
 }
 
+function loadGames() {
+  const games = [];
+  for (const f of existsSync(GAMES) ? readdirSync(GAMES) : []) {
+    if (!f.endsWith(".json")) continue;
+    const g = JSON.parse(readFileSync(`${GAMES}/${f}`, "utf8"));
+    if (g && g.id === f.slice(0, -5)) games.push(g);
+  }
+  return { games };
+}
+
+function saveGames(before, data) {
+  mkdirSync(GAMES, { recursive: true });
+  const after = new Set();
+  for (const g of data.games) {
+    after.add(g.id);
+    const text = JSON.stringify(g, null, 2) + "\n";
+    if (before.get(g.id) !== text) writeFileSync(`${GAMES}/${g.id}.json`, text);
+  }
+  for (const id of before.keys()) if (!after.has(id)) rmSync(`${GAMES}/${id}.json`, { force: true });
+}
+
 function apply(data, e, issue, date, saved) {
   let game = e.existing && data.games.find((g) => g.id === e.existing.id);
   for (const g of data.games) g.reports = (g.reports || []).filter((r) => r.issue !== issue);
@@ -539,7 +560,7 @@ async function main() {
   }
   for (const f of failed) console.log(`Skipped an image: ${f}`);
 
-  const data = JSON.parse(readFileSync(DATA, "utf8"));
+  const data = loadGames();
   const known = data.games.map((g) => `${g.id} | ${g.name}${g.titleId ? ` | ${g.titleId}` : ""}`).join("\n") || "(none yet)";
   const report = Object.keys(fields).length
     ? Object.entries(fields).map(([k, v]) => `${k}:\n${stripImages(v)}`).join("\n\n")
@@ -583,7 +604,8 @@ async function main() {
   const branch = `report-${ISSUE}`;
   git("fetch", "origin", BASE);
   git("checkout", "-B", branch, `origin/${BASE}`);
-  const fresh = JSON.parse(readFileSync(DATA, "utf8"));
+  const fresh = loadGames();
+  const before = new Map(fresh.games.map((g) => [g.id, JSON.stringify(g, null, 2) + "\n"]));
   for (const dir of readdirSync("img", { withFileTypes: true })) {
     if (!dir.isDirectory()) continue;
     for (const f of readdirSync(`img/${dir.name}`)) if (f.startsWith(`${ISSUE}-`)) rmSync(`img/${dir.name}/${f}`);
@@ -596,7 +618,7 @@ async function main() {
   });
   const game = apply(fresh, e, ISSUE, date, saved);
   if (!game.icon && info) game.icon = await saveIcon(info.icon, game.id);
-  writeFileSync(DATA, JSON.stringify(fresh, null, 2) + "\n");
+  saveGames(before, fresh);
   git("add", "-A", "data", "img");
   if (!git("status", "--porcelain")) {
     console.log("Nothing changed");
