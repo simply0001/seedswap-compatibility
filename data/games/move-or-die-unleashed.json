@@ -1,0 +1,26 @@
+{
+  "id": "move-or-die-unleashed",
+  "name": "Move or Die: Unleashed",
+  "developer": null,
+  "publisher": "Those Awesome Guys",
+  "titleId": "0100a74013f08000",
+  "platform": "Switch 1",
+  "icon": "img/icons/move-or-die-unleashed.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "closes",
+      "host": null,
+      "gameVersion": "524288",
+      "seedswap": "1.10.0",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The game hangs on start and does not load.",
+      "fix": null,
+      "images": [],
+      "issue": 7
+    }
+  ]
+}
