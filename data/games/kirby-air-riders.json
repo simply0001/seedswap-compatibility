@@ -1,0 +1,51 @@
+{
+  "id": "kirby-air-riders",
+  "name": "Kirby Air Riders",
+  "developer": "Sora Ltd.",
+  "publisher": "Nintendo",
+  "titleId": null,
+  "platform": "Switch 2",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "host",
+      "status": "boots",
+      "host": "The Legend of Zelda: Ocarina of Time",
+      "gameVersion": "1.3.3",
+      "seedswap": "1.10.0",
+      "kaihen": "20261201.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Reaches the title screen in a host. The report identifies Ocarina of Time as the host.",
+      "fix": null,
+      "images": [
+        {
+          "src": "img/kirby-air-riders/17-1.jpg",
+          "caption": "Kirby Air Riders title screen"
+        }
+      ],
+      "issue": 17
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "boots",
+      "host": null,
+      "gameVersion": "1.3.3",
+      "seedswap": "1.10.0",
+      "kaihen": "20261201.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Reaches the title screen from its HOME icon.",
+      "fix": null,
+      "images": [
+        {
+          "src": "img/kirby-air-riders/17-1.jpg",
+          "caption": "Kirby Air Riders title screen"
+        }
+      ],
+      "issue": 17
+    }
+  ]
+}
