@@ -124,11 +124,6 @@ function visible() {
   });
 }
 
-function renderCounts() {
-  const reports = state.games.reduce((n, g) => n + g.reports.length, 0);
-  $("stat").textContent = `${state.games.length} ${state.games.length === 1 ? "game" : "games"} • ${reports} ${reports === 1 ? "report" : "reports"}`;
-}
-
 function renderFilters() {
   const make = (key, label, color) => {
     const b = el("button", { class: state.filter === key ? "chip on" : "chip", type: "button", onclick: () => { state.filter = key; renderFilters(); renderList(); } });
@@ -207,6 +202,7 @@ function reportCard(r, game) {
     )
   );
   if (r.notes) card.append(el("p", null, r.notes));
+  if (r.fix) card.append(el("p", { class: "fix" }, el("b", null, "What helps"), r.fix));
   card.append(el("div", { class: "facts" },
     fact("Game", r.gameVersion),
     fact("Host", r.mode === "host" ? r.host : null),
@@ -262,7 +258,7 @@ function renderDetail() {
     const c = STATUS[problem.status].color;
     const b = el("div", { class: "box", style: `--c:${c};background:${tint(c, 0.1)}` },
       el("b", null, `${MODES[problem.mode] ? MODES[problem.mode].label : ""}: ${STATUS[problem.status].label}${problem.error ? ` (${problem.error})` : ""}`),
-      el("span", null, problem.notes || "")
+      el("span", null, [problem.notes, problem.fix].filter(Boolean).join(" "))
     );
     kids.push(b);
   }
@@ -373,7 +369,6 @@ async function start() {
   renderFilters();
   renderLegend();
   await load();
-  renderCounts();
   renderList();
   route();
 }

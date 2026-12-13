@@ -20,6 +20,7 @@
           "firmware": "23.0.1",
           "error": null,
           "notes": "Loads from its own HOME icon and plays.",
+          "fix": null,
           "images": [],
           "issue": null
         },
@@ -34,6 +35,7 @@
           "firmware": "23.0.1",
           "error": null,
           "notes": "Plays in Pokopia.",
+          "fix": null,
           "images": [],
           "issue": null
         }
@@ -59,6 +61,7 @@
           "firmware": "23.0.1",
           "error": null,
           "notes": "Loads and plays in Seedsow Lullaby and in SmileBASIC 4.",
+          "fix": null,
           "images": [],
           "issue": null
         },
@@ -72,7 +75,8 @@
           "kaihen": "20261201.1",
           "firmware": "23.0.1",
           "error": "2123-5692",
-          "notes": "Closes about 2 seconds after its loading screen with a GPU error. Run it in a host instead.",
+          "notes": "Closes about 2 seconds after its loading screen because the system reports a GPU error for it.",
+          "fix": "Run it in a host instead.",
           "images": [],
           "issue": null
         }
@@ -98,6 +102,7 @@
           "firmware": "23.0.1",
           "error": null,
           "notes": "Starts from its own HOME icon and plays.",
+          "fix": null,
           "images": [],
           "issue": null
         },
@@ -112,6 +117,7 @@
           "firmware": "23.0.1",
           "error": null,
           "notes": "Plays in Seedsow Lullaby.",
+          "fix": null,
           "images": [],
           "issue": null
         }
@@ -137,6 +143,7 @@
           "firmware": "23.0.1",
           "error": null,
           "notes": "Plays from HOME. DLC added with Add DLC shows up in the game.",
+          "fix": null,
           "images": [],
           "issue": null
         }

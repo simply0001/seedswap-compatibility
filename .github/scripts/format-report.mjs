@@ -16,7 +16,9 @@ const ICON_HOST = /^https:\/\/img-eshop\.cdn\.nintendo\.net\/\S+$/;
 const DATA = "data/games.json";
 const MAX_IMAGES = 6;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-const MAX_TEXT = 12000;
+const MAX_TEXT = 40000;
+const ERRORS = "data/errors.json";
+const SEEDSWAP = env.SEEDSWAP_REPO || "Hinoaaaaaf212/SeedSwap";
 const MARK = "Here's the entry made from this report";
 const IMAGE_HOSTS = [
   /^https:\/\/github\.com\/user-attachments\/assets\/[\w-]+$/,
@@ -243,7 +245,7 @@ const SCHEMA = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["mode", "status", "host", "game_version", "seedswap", "kaihen", "firmware", "error", "notes", "images"],
+        required: ["mode", "status", "host", "game_version", "seedswap", "kaihen", "firmware", "error", "notes", "fix", "images"],
         properties: {
           mode: { type: "string", enum: MODES },
           status: { type: "string", enum: STATUSES },
@@ -254,6 +256,7 @@ const SCHEMA = {
           firmware: nullable(text),
           error: nullable(text),
           notes: text,
+          fix: nullable(text),
           images: {
             type: "array",
             items: {
@@ -292,7 +295,8 @@ Rules:
 - error: an error code like 2002-1002, from the text or a screenshot.
 - Versions: just the number, like "1.4.1", "1.10.0", "20261201.1", "23.0.1".
 - host: the host game's name when mode is "host".
-- notes: one or two short, plain sentences in English about what happened and any workaround. No first person, no names, no hype, no emoji.
+- notes: one or two short, plain sentences in English about what happened. When the error code is in the known error list, say what it means in plain words instead of only repeating the code. No first person, no names, no hype, no emoji.
+- fix: what helps, in one short plain sentence, or null. Take it only from the report, the known error list, SeedSwap's release notes or earlier reports for this game. When a SeedSwap release newer than the one in the report fixed this problem, name that version (for example "Fixed in SeedSwap 1.5.0: convert the game again."). Never make up a fix.
 - images: screenshots worth keeping (index from 0 in the order given), with a short plain caption like "Error 2002-1002 at launch". Skip unrelated or unreadable ones.
 - If no game can be identified or it's unclear whether it worked, set usable to false and put one short, plain question for the player in missing. Otherwise usable is true and missing is null.`;
 
@@ -388,6 +392,7 @@ function tidy(raw, games, imageCount) {
         images.push({ index: im.index, caption: short(im.caption, 100) || "" });
       }
     }
+    const fix = short(r.fix, 300);
     const err = typeof r.error === "string" && /^\d{4}-\d{4}$/.test(r.error.trim()) ? r.error.trim() : null;
     e.reports.push({
       mode: r.mode,
@@ -399,6 +404,7 @@ function tidy(raw, games, imageCount) {
       firmware: version(r.firmware),
       error: err,
       notes: short(r.notes, 400) || "",
+      fix,
       images
     });
   }
@@ -434,6 +440,7 @@ function apply(data, e, issue, date, saved) {
       firmware: r.firmware,
       error: r.error,
       notes: r.notes,
+      fix: r.fix,
       images: r.images.map((im) => ({ src: saved[im.index](game.id), caption: im.caption })),
       issue
     });
@@ -452,8 +459,49 @@ function table(game, e) {
   lines.push("| How | Status | Error | Game | SeedSwap | kaiHEN | Firmware | Host |", "|---|---|---|---|---|---|---|---|");
   for (const r of e.reports) lines.push(`| ${where[r.mode]} | ${label[r.status]} | ${cell(r.error)} | ${cell(r.gameVersion)} | ${cell(r.seedswap)} | ${cell(r.kaihen)} | ${cell(r.firmware)} | ${cell(r.host)} |`);
   lines.push("");
-  for (const r of e.reports) if (r.notes) lines.push(`> ${cell(r.notes)}`);
+  for (const r of e.reports) {
+    if (r.notes) lines.push(`> ${cell(r.notes)}`);
+    if (r.fix) lines.push(`> What helps: ${cell(r.fix)}`);
+  }
   return lines.join("\n");
+}
+
+function knownErrors() {
+  try {
+    const list = JSON.parse(readFileSync(ERRORS, "utf8")).errors || [];
+    return list.map((x) => `${x.code}: ${x.meaning}${x.fix ? ` What helps: ${x.fix}` : ""}`).join("\n") || "(none)";
+  } catch {
+    return "(none)";
+  }
+}
+
+async function releaseNotes() {
+  try {
+    const list = await gh(`/repos/${SEEDSWAP}/releases?per_page=15`);
+    return list.filter((r) => !r.draft).map((r) => {
+      const body = String(r.body || "").split("\n").filter((l) => !/^copy seedswap\.nro/i.test(l.trim())).join("\n").trim();
+      return `SeedSwap ${r.tag_name.replace(/^v/, "")} (${String(r.published_at).slice(0, 10)}):\n${body.slice(0, 2000)}`;
+    }).join("\n\n") || "(none)";
+  } catch (e) {
+    console.log(`Couldn't read SeedSwap's releases: ${e.message}`);
+    return "(none)";
+  }
+}
+
+function earlier(games, text) {
+  const q = new Set(nameKey(text).split(" ").filter(Boolean));
+  const near = games.filter((g) => {
+    const w = nameKey(g.name).split(" ");
+    return w.filter((x) => q.has(x)).length >= Math.max(1, Math.ceil(w.length / 2));
+  }).slice(0, 3);
+  const lines = [];
+  for (const g of near) {
+    for (const r of (g.reports || []).slice(0, 6)) {
+      if (r.issue === ISSUE) continue;
+      lines.push(`${g.name} | ${r.mode} | ${r.status} | ${r.error || "-"} | SeedSwap ${r.seedswap || "?"} | ${r.date} | ${r.notes || ""}${r.fix ? ` | What helps: ${r.fix}` : ""}`);
+    }
+  }
+  return lines.join("\n") || "(none)";
 }
 
 async function comment(body) {
@@ -499,7 +547,9 @@ async function main() {
   const titles = loadTitles();
   const found = candidates(titles, `${fields.Game || ""} ${issue.title.replace(/^report:\s*/i, "")}`);
   const matches = found.map((t) => `${t.id} | ${t.name} | ${t.publisher || "?"}`).join("\n") || "(none)";
-  const prompt = `Games already on the list (id | name | title ID):\n${known}\n\neShop matches for the game named in the report (title ID | name | publisher):\n${matches}\n\nReport title: ${issue.title}\n\n${report}`.slice(0, MAX_TEXT);
+  const named = `${fields.Game || ""} ${issue.title.replace(/^report:\s*/i, "")}`;
+  const context = `Known error codes:\n${knownErrors()}\n\nSeedSwap's release notes, newest first:\n${await releaseNotes()}\n\nEarlier reports for this game (name | how | status | error | SeedSwap | date | notes):\n${earlier(data.games, named)}`;
+  const prompt = `${context.slice(0, MAX_TEXT)}\n\nGames already on the list (id | name | title ID):\n${known}\n\neShop matches for the game named in the report (title ID | name | publisher):\n${matches}\n\nReport title: ${issue.title}\n\n${report.slice(0, 12000)}`;
   const content = [{ type: "input_text", text: prompt }];
   for (const im of images) {
     const mime = im.type === "jpg" ? "image/jpeg" : `image/${im.type}`;

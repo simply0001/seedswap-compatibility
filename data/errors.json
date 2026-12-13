@@ -1,0 +1,44 @@
+{
+  "errors": [
+    {
+      "code": "2002-1002",
+      "meaning": "The game asked for a storage or file the system couldn't find. In a host it is usually a temporary or cache storage the host game doesn't have.",
+      "fix": "Update SeedSwap and convert the game again, or pick another host."
+    },
+    {
+      "code": "2009-0012",
+      "meaning": "The system refused the game's code signature, so the HOME signature patches weren't on.",
+      "fix": "After Add to HOME, restart and start kaiHEN again so SeedSwap's plugin loads. SD:/kaihen/seedswap-sig-status.txt shows whether the patches are on."
+    },
+    {
+      "code": "2021-0008",
+      "meaning": "A game on HOME asked for a system service its borrowed signature doesn't allow.",
+      "fix": "Fixed in SeedSwap 1.10.0."
+    },
+    {
+      "code": "2123-5692",
+      "meaning": "The system reported a GPU error for the game and closed it.",
+      "fix": "Run the game in a host instead of from HOME."
+    },
+    {
+      "code": "2155-8007",
+      "meaning": "The console couldn't check the game's licence, usually for a game it has seen as a digital purchase.",
+      "fix": "Run the game in a host instead of from HOME."
+    },
+    {
+      "code": "2162-0001",
+      "meaning": "The game stopped itself without giving a reason.",
+      "fix": null
+    },
+    {
+      "code": "2162-0102",
+      "meaning": "The game asked for an update before it would start.",
+      "fix": "Fixed for Super Mario Bros. Wonder – Nintendo Switch 2 Edition in SeedSwap 1.10.0."
+    },
+    {
+      "code": "2168-0002",
+      "meaning": "The game crashed.",
+      "fix": null
+    }
+  ]
+}
