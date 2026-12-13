@@ -1,0 +1,26 @@
+{
+  "id": "super-mario-bros-wonder-nintendo-switch-2-edition",
+  "name": "Super Mario Bros. Wonder - Nintendo Switch 2 Edition",
+  "developer": "Nintendo EPD",
+  "publisher": null,
+  "titleId": null,
+  "platform": "Switch 2",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Plays OK from its HOME icon.",
+      "fix": null,
+      "images": [],
+      "issue": 45
+    }
+  ]
+}
