@@ -1,0 +1,46 @@
+{
+  "id": "kirby-and-the-forgotten-land-nintendo-switch-2-edition-star-",
+  "name": "Kirby and the Forgotten Land - Nintendo Switch 2 Edition + Star-Crossed World",
+  "developer": "HAL Laboratory",
+  "publisher": "Nintendo",
+  "titleId": null,
+  "platform": "Switch 2",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "host",
+      "status": "plays",
+      "host": "Ocarina of Time Remake and Kirby and the Forgotten Land - Ni",
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261208.1",
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "The game played in a host.",
+      "fix": null,
+      "images": [],
+      "issue": 25
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261208.1",
+      "firmware": "23.0.1",
+      "error": null,
+      "notes": "The game played from its HOME icon, and gameplay was shown.",
+      "fix": null,
+      "images": [
+        {
+          "src": "img/kirby-and-the-forgotten-land-nintendo-switch-2-edition-star-/25-2.jpg",
+          "caption": "Gameplay from the HOME icon"
+        }
+      ],
+      "issue": 25
+    }
+  ]
+}
