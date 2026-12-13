@@ -1,0 +1,26 @@
+{
+  "id": "hollow-knight-silksong",
+  "name": "Hollow Knight: Silksong",
+  "developer": "Team Cherry",
+  "publisher": "Team Cherry",
+  "titleId": "010013c00e930000",
+  "platform": "Switch 1",
+  "icon": "img/icons/hollow-knight-silksong.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Played for five minutes without problems.",
+      "fix": null,
+      "images": [],
+      "issue": 47
+    }
+  ]
+}
