@@ -1,0 +1,26 @@
+{
+  "id": "nintendo-switch-2-welcome-tour",
+  "name": "Nintendo Switch 2 Welcome Tour",
+  "developer": "Nintendo",
+  "publisher": "Nintendo",
+  "titleId": "040057c02159a000",
+  "platform": "Switch 2",
+  "icon": "img/icons/nintendo-switch-2-welcome-tour.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Played from HOME with no problems reported.",
+      "fix": null,
+      "images": [],
+      "issue": 43
+    }
+  ]
+}
