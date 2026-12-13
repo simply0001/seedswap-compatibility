@@ -1,0 +1,26 @@
+{
+  "id": "mario-tennis-fever",
+  "name": "Mario Tennis Fever",
+  "developer": null,
+  "publisher": null,
+  "titleId": null,
+  "platform": "Switch 2",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "A match played without problems.",
+      "fix": null,
+      "images": [],
+      "issue": 33
+    }
+  ]
+}
