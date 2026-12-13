@@ -12,7 +12,7 @@ const TIER = env.OPENAI_SERVICE_TIER || "flex";
 const FALLBACK = env.OPENAI_FALLBACK_TIER === undefined ? "auto" : env.OPENAI_FALLBACK_TIER;
 const BASE = env.BASE_BRANCH || "main";
 const TITLEDB = env.TITLEDB;
-const ICON_HOST = /^https:\/\/img-eshop\.cdn\.nintendo\.net\/\S+$/;
+const ICON_HOST = /^https:\/\/(img-eshop\.cdn\.nintendo\.net|assets\.nintendo\.com\/image)\/\S+$/;
 const GAMES = "data/games";
 const MAX_IMAGES = 6;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -200,6 +200,21 @@ function candidates(titles, text) {
     scored.push({ t, score: hit / (q.size + words.size - hit) });
   }
   return scored.sort((a, b) => b.score - a.score).slice(0, 8).filter((x) => x.score >= 0.25).map((x) => x.t);
+}
+
+async function storeIcon(titleId) {
+  if (!/^0[14]00[0-9a-f]{12}$/.test(titleId || "")) return null;
+  try {
+    const app = `${titleId.slice(0, 13)}000`;
+    const res = await fetch(`https://ec.nintendo.com/apps/${app}/US`, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(30000) });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const m = html.match(/productImage\(\{\\"shape\\":\\"square\\"\}\)":\{"__typename":"CloudinaryAsset","url":"(https:\/\/assets\.nintendo\.com\/image\/[^"]+)"/);
+    return m && m[1].includes("/q_auto/f_auto/") ? m[1].replace("/q_auto/f_auto/", "/c_fill,w_256,h_256/f_jpg/q_90/") : null;
+  } catch (e) {
+    console.log(`Couldn't read the store page: ${e.message}`);
+    return null;
+  }
 }
 
 async function saveIcon(url, gameId) {
@@ -625,6 +640,7 @@ async function main() {
   });
   const game = apply(fresh, e, ISSUE, date, saved);
   if (!game.icon && info) game.icon = await saveIcon(info.icon, game.id);
+  if (!game.icon && game.titleId) game.icon = await saveIcon(await storeIcon(game.titleId), game.id);
   saveGames(before, fresh);
   git("add", "-A", "data", "img");
   if (!git("status", "--porcelain")) {
