@@ -1,0 +1,26 @@
+{
+  "id": "warioware-get-it-together",
+  "name": "WarioWare: Get It Together!",
+  "developer": null,
+  "publisher": "Nintendo",
+  "titleId": "0100563010e0c000",
+  "platform": "Switch 1",
+  "icon": "img/icons/warioware-get-it-together.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "closes",
+      "host": null,
+      "gameVersion": "1.0",
+      "seedswap": "1.10.0",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The game crashes on startup from HOME.",
+      "fix": null,
+      "images": [],
+      "issue": 13
+    }
+  ]
+}
