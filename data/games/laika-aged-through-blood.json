@@ -1,0 +1,39 @@
+{
+  "id": "laika-aged-through-blood",
+  "name": "Laika: Aged Through Blood",
+  "developer": "Brainwash Gang",
+  "publisher": "Thunderful",
+  "titleId": "0100f15020292000",
+  "platform": "Switch 1",
+  "icon": "img/icons/laika-aged-through-blood.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.0.3.0",
+      "seedswap": "1.10.0",
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Played for 30 minutes with no issues.",
+      "fix": null,
+      "images": [
+        {
+          "src": "img/laika-aged-through-blood/49-1.jpg",
+          "caption": "Title screen"
+        },
+        {
+          "src": "img/laika-aged-through-blood/49-2.jpg",
+          "caption": "Gameplay"
+        },
+        {
+          "src": "img/laika-aged-through-blood/49-3.jpg",
+          "caption": "Gameplay"
+        }
+      ],
+      "issue": 49
+    }
+  ]
+}
