@@ -1,0 +1,26 @@
+{
+  "id": "ringfit-adventure",
+  "name": "RingFit Adventure",
+  "developer": "Nintendo EPD",
+  "publisher": "?",
+  "titleId": "01002ff008c24000",
+  "platform": "Switch 1",
+  "icon": "img/icons/ringfit-adventure.jpg",
+  "reports": [
+    {
+      "date": "2026-12-14",
+      "mode": "host",
+      "status": "closes",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "The game went straight to the host instead of starting. This happened with three hosts: Pokémon Legends Z-A S2E, Hollow Knight S2E, and Mario Kart 8 Deluxe.",
+      "fix": null,
+      "images": [],
+      "issue": 53
+    }
+  ]
+}
