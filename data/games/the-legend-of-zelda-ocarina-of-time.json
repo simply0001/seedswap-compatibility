@@ -21,6 +21,21 @@
       "fix": null,
       "images": [],
       "issue": 41
+    },
+    {
+      "date": "2026-12-14",
+      "mode": "host",
+      "status": "closes",
+      "host": "Mario Kart World",
+      "gameVersion": "1.1.1",
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Does not run in the Mario Kart World host.",
+      "fix": "Fixed in SeedSwap 1.5.0: convert the game again.",
+      "images": [],
+      "issue": 57
     }
   ]
 }
