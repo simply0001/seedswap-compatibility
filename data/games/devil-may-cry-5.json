@@ -1,0 +1,41 @@
+{
+  "id": "devil-may-cry-5",
+  "name": "Devil May Cry 5",
+  "developer": "CAPCOM",
+  "publisher": null,
+  "titleId": null,
+  "platform": "Switch 1",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-17",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.1",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Played through half of Mission 1 with no problems reported.",
+      "fix": null,
+      "images": [],
+      "issue": 61
+    },
+    {
+      "date": "2026-12-17",
+      "mode": "host",
+      "status": "issues",
+      "host": "Cyberpunk 2077",
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.1",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The game opens but cannot create a save file, leaving it locked. Whether the assigned profile has a save for the host game makes no difference.",
+      "fix": null,
+      "images": [],
+      "issue": 61
+    }
+  ]
+}
