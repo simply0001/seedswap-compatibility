@@ -1,0 +1,26 @@
+{
+  "id": "devil-may-cry-5",
+  "name": "Devil May Cry 5",
+  "developer": "CAPCOM",
+  "publisher": null,
+  "titleId": null,
+  "platform": "Switch 1",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-17",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.1",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Played through the prologue and halfway through the first mission without problems. Cyberpunk 2077 was listed as the signature host.",
+      "fix": null,
+      "images": [],
+      "issue": 59
+    }
+  ]
+}
