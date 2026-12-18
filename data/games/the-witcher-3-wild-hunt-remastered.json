@@ -1,0 +1,26 @@
+{
+  "id": "the-witcher-3-wild-hunt-remastered",
+  "name": "The Witcher 3: Wild Hunt - Remastered",
+  "developer": "CD PROJEKT RED",
+  "publisher": "CD PROJEKT",
+  "titleId": null,
+  "platform": "Switch 1",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-18",
+      "mode": "home",
+      "status": "issues",
+      "host": null,
+      "gameVersion": "5.0.3",
+      "seedswap": "1.10.1",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The game plays, but music pauses and resumes by itself. A crash left HOME overlays visible but unresponsive, requiring a full console reset.",
+      "fix": null,
+      "images": [],
+      "issue": 63
+    }
+  ]
+}
