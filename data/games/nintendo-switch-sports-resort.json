@@ -41,6 +41,21 @@
         }
       ],
       "issue": 5
+    },
+    {
+      "date": "2026-12-18",
+      "mode": "home",
+      "status": "issues",
+      "host": null,
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.1",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The game plays, but opening the system keyboard freezes it. The HOS overlay is also unresponsive, and a full console reset was required.",
+      "fix": null,
+      "images": [],
+      "issue": 65
     }
   ]
 }
