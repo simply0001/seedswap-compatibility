@@ -24,6 +24,36 @@
     },
     {
       "date": "2026-12-14",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.1",
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Plays from HOME without reported problems.",
+      "fix": null,
+      "images": [],
+      "issue": 55
+    },
+    {
+      "date": "2026-12-14",
+      "mode": "host",
+      "status": "plays",
+      "host": "Donkey Kong",
+      "gameVersion": "1.1.1",
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Plays in a Donkey Kong host without reported problems.",
+      "fix": null,
+      "images": [],
+      "issue": 55
+    },
+    {
+      "date": "2026-12-14",
       "mode": "host",
       "status": "closes",
       "host": "Mario Kart World",
@@ -32,8 +62,8 @@
       "kaihen": null,
       "firmware": null,
       "error": null,
-      "notes": "Does not run in the Mario Kart World host.",
-      "fix": "Fixed in SeedSwap 1.5.0: convert the game again.",
+      "notes": "Doesn't start in a Mario Kart World 1.8.0 host. The same reporter has it playing in a Donkey Kong Bananza host.",
+      "fix": null,
       "images": [],
       "issue": 57
     }

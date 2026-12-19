@@ -1,0 +1,26 @@
+{
+  "id": "ring-fit-adventure",
+  "name": "Ring Fit Adventure",
+  "developer": "Nintendo EPD",
+  "publisher": "Nintendo",
+  "titleId": "01002ff008c24000",
+  "platform": "Switch 1",
+  "icon": "img/icons/ring-fit-adventure.jpg",
+  "reports": [
+    {
+      "date": "2026-12-14",
+      "mode": "host",
+      "status": "closes",
+      "host": null,
+      "gameVersion": null,
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "The game went straight back to the host instead of starting. Tried with three hosts: Pokémon Legends: Z-A Nintendo Switch 2 Edition, Hollow Knight Nintendo Switch 2 Edition and Mario Kart 8 Deluxe.",
+      "fix": null,
+      "images": [],
+      "issue": 53
+    }
+  ]
+}
