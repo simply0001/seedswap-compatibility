@@ -21,6 +21,36 @@
       "fix": null,
       "images": [],
       "issue": 41
+    },
+    {
+      "date": "2026-12-14",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.1",
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Plays from HOME without reported problems.",
+      "fix": null,
+      "images": [],
+      "issue": 55
+    },
+    {
+      "date": "2026-12-14",
+      "mode": "host",
+      "status": "plays",
+      "host": "Donkey Kong",
+      "gameVersion": "1.1.1",
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Plays in a Donkey Kong host without reported problems.",
+      "fix": null,
+      "images": [],
+      "issue": 55
     }
   ]
 }
