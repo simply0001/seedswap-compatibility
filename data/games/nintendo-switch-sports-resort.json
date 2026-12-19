@@ -41,6 +41,21 @@
         }
       ],
       "issue": 5
+    },
+    {
+      "date": "2026-12-18",
+      "mode": "home",
+      "status": "issues",
+      "host": null,
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.1",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Plays, but freezes when the game opens the system keyboard, for example to change a name. The HOME and power button menus still came up but did nothing, and the console had to be restarted.",
+      "fix": null,
+      "images": [],
+      "issue": 65
     }
   ]
 }
