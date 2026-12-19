@@ -2,7 +2,7 @@
   "id": "super-mario-bros-wonder-nintendo-switch-2-edition",
   "name": "Super Mario Bros. Wonder - Nintendo Switch 2 Edition",
   "developer": "Nintendo EPD",
-  "publisher": null,
+  "publisher": "Nintendo",
   "titleId": null,
   "platform": "Switch 2",
   "icon": null,
@@ -21,6 +21,21 @@
       "fix": null,
       "images": [],
       "issue": 45
+    },
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "closes",
+      "host": null,
+      "gameVersion": "1.2.1",
+      "seedswap": "1.11.0",
+      "kaihen": "20261201.1",
+      "firmware": null,
+      "error": null,
+      "notes": "From HOME, the game crashes at boot instead of restarting to boot the upgrade pack. The report says it no longer works as intended when installed after SeedSwap 1.6.2.",
+      "fix": null,
+      "images": [],
+      "issue": 21
     }
   ]
 }
