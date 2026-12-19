@@ -1,0 +1,41 @@
+{
+  "id": "devil-may-cry-5-devil-hunter-edition",
+  "name": "Devil May Cry 5 Devil Hunter Edition",
+  "developer": "CAPCOM",
+  "publisher": null,
+  "titleId": null,
+  "platform": "Switch 2",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-17",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.1",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Played to the middle of mission 1 with no problems. Cyberpunk 2077 gave the signature.",
+      "fix": null,
+      "images": [],
+      "issue": 61
+    },
+    {
+      "date": "2026-12-17",
+      "mode": "host",
+      "status": "issues",
+      "host": "Cyberpunk 2077",
+      "gameVersion": "1.1.0",
+      "seedswap": "1.10.1",
+      "kaihen": "20261208.1",
+      "firmware": null,
+      "error": null,
+      "notes": "The game opens and asks to make a save, but making it always fails and the game stays stuck there. It makes no difference whether the user has a save for the host.",
+      "fix": null,
+      "images": [],
+      "issue": 61
+    }
+  ]
+}
