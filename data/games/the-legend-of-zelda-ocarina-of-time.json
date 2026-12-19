@@ -51,6 +51,21 @@
       "fix": null,
       "images": [],
       "issue": 55
+    },
+    {
+      "date": "2026-12-14",
+      "mode": "host",
+      "status": "closes",
+      "host": "Mario Kart World",
+      "gameVersion": "1.1.1",
+      "seedswap": null,
+      "kaihen": null,
+      "firmware": null,
+      "error": null,
+      "notes": "Doesn't start in a Mario Kart World 1.8.0 host. The same reporter has it playing in a Donkey Kong Bananza host.",
+      "fix": null,
+      "images": [],
+      "issue": 57
     }
   ]
 }
