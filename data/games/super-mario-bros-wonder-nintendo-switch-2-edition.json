@@ -23,7 +23,7 @@
       "issue": 45
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-18",
       "mode": "home",
       "status": "closes",
       "host": null,
@@ -32,7 +32,7 @@
       "kaihen": "20261201.1",
       "firmware": null,
       "error": null,
-      "notes": "From HOME, the game crashes at boot instead of restarting to boot the upgrade pack. The report says it no longer works as intended when installed after SeedSwap 1.6.2.",
+      "notes": "Crashes at boot when put on HOME with a SeedSwap newer than 1.6.2. Before, it asked for a restart to load the upgrade pack and then played.",
       "fix": null,
       "images": [],
       "issue": 21
