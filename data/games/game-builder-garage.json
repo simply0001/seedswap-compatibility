@@ -1,0 +1,26 @@
+{
+  "id": "game-builder-garage",
+  "name": "Game Builder Garage",
+  "developer": "Nintendo EPD",
+  "publisher": "Nintendo",
+  "titleId": "0100fa5010788000",
+  "platform": "Switch 1",
+  "icon": "img/icons/game-builder-garage.jpg",
+  "reports": [
+    {
+      "date": "2026-12-13",
+      "mode": "home",
+      "status": "issues",
+      "host": null,
+      "gameVersion": "1.1.1",
+      "seedswap": "1.10.1",
+      "kaihen": "20261201.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Switch 2 enhancements, including Joy-Con 2 mouse controls, were not applied. Mouse input acted as a motion-controlled pointer instead.",
+      "fix": null,
+      "images": [],
+      "issue": 50
+    }
+  ]
+}
