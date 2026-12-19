@@ -4,7 +4,7 @@
   "developer": "CD PROJEKT RED",
   "publisher": "CD PROJEKT",
   "titleId": null,
-  "platform": "Switch 1",
+  "platform": "Switch 2",
   "icon": null,
   "reports": [
     {
@@ -17,7 +17,7 @@
       "kaihen": "20261208.1",
       "firmware": null,
       "error": null,
-      "notes": "The game plays, but music pauses and resumes by itself. A crash left HOME overlays visible but unresponsive, requiring a full console reset.",
+      "notes": "Plays, but the music pauses and starts again by itself. Once the game froze: the HOME and power button menus still came up but did nothing, and the console had to be restarted.",
       "fix": null,
       "images": [],
       "issue": 63
