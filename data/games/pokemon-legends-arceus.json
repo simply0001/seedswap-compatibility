@@ -1,0 +1,41 @@
+{
+  "id": "pokemon-legends-arceus",
+  "name": "Pokémon Legends: Arceus",
+  "developer": "Game Freak",
+  "publisher": "Nintendo",
+  "titleId": "01001f5010dfa000",
+  "platform": "Switch 1",
+  "icon": "img/icons/pokemon-legends-arceus.jpg",
+  "reports": [
+    {
+      "date": "2026-12-25",
+      "mode": "host",
+      "status": "boots",
+      "host": null,
+      "gameVersion": "1.1.1",
+      "seedswap": "1.13.0",
+      "kaihen": "20261219.1",
+      "firmware": null,
+      "error": null,
+      "notes": "At the character-name entry in the intro, every name is rejected with “You can't use that name,” blocking further progress. This was tested with multiple hosts.",
+      "fix": null,
+      "images": [],
+      "issue": 67
+    },
+    {
+      "date": "2026-12-25",
+      "mode": "home",
+      "status": "boots",
+      "host": null,
+      "gameVersion": "1.1.1",
+      "seedswap": "1.13.0",
+      "kaihen": "20261219.1",
+      "firmware": null,
+      "error": null,
+      "notes": "At the character-name entry in the intro, every name is rejected with “You can't use that name,” blocking further progress.",
+      "fix": null,
+      "images": [],
+      "issue": 67
+    }
+  ]
+}
