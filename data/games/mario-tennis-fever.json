@@ -1,11 +1,11 @@
 {
   "id": "mario-tennis-fever",
   "name": "Mario Tennis Fever",
-  "developer": null,
-  "publisher": null,
-  "titleId": null,
+  "developer": "Camelot Software Planning",
+  "publisher": "Nintendo",
+  "titleId": "0400d4201c6ea000",
   "platform": "Switch 2",
-  "icon": null,
+  "icon": "img/icons/mario-tennis-fever.jpg",
   "reports": [
     {
       "date": "2026-12-13",
@@ -21,6 +21,21 @@
       "fix": null,
       "images": [],
       "issue": 33
+    },
+    {
+      "date": "2026-12-29",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.1",
+      "seedswap": "1.13",
+      "kaihen": "20261219.1",
+      "firmware": null,
+      "error": null,
+      "notes": "One match played without problems.",
+      "fix": null,
+      "images": [],
+      "issue": 75
     }
   ]
 }
