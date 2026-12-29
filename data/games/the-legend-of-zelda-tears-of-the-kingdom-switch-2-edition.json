@@ -1,0 +1,26 @@
+{
+  "id": "the-legend-of-zelda-tears-of-the-kingdom-switch-2-edition",
+  "name": "The Legend of Zelda: Tears of the Kingdom Switch 2 Edition",
+  "developer": "Nintendo EPD",
+  "publisher": null,
+  "titleId": null,
+  "platform": "Switch 2",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-29",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.4.3",
+      "seedswap": "1.13",
+      "kaihen": "20261219.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Played for about 10 minutes without issues.",
+      "fix": null,
+      "images": [],
+      "issue": 77
+    }
+  ]
+}
