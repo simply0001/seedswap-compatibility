@@ -1,0 +1,26 @@
+{
+  "id": "the-legend-of-zelda-breath-of-the-wild-switch-2-edition",
+  "name": "The Legend of Zelda: Breath of the Wild Switch 2 Edition",
+  "developer": "Nintendo EPD",
+  "publisher": null,
+  "titleId": null,
+  "platform": "Switch 2",
+  "icon": null,
+  "reports": [
+    {
+      "date": "2026-12-29",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.9.0",
+      "seedswap": "1.13",
+      "kaihen": "1.0.0",
+      "firmware": null,
+      "error": null,
+      "notes": "Played for about two hours without any issues.",
+      "fix": null,
+      "images": [],
+      "issue": 69
+    }
+  ]
+}
