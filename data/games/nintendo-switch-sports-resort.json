@@ -56,6 +56,21 @@
       "fix": null,
       "images": [],
       "issue": 65
+    },
+    {
+      "date": "2026-12-29",
+      "mode": "home",
+      "status": "plays",
+      "host": null,
+      "gameVersion": "1.1.0",
+      "seedswap": "1.13",
+      "kaihen": "20261219.1",
+      "firmware": null,
+      "error": null,
+      "notes": "Multiple single-player and two-player matches played without problems.",
+      "fix": null,
+      "images": [],
+      "issue": 73
     }
   ]
 }
